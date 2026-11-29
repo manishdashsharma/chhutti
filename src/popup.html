@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Chhutti</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup">
+  <header class="brand">
+    <span class="brand-name">Chhutti</span>
+    <span class="brand-tag">with Onee</span>
+  </header>
+
+  <section class="stage" id="stage">
+    <div class="bubble" id="bubble">Hiii!</div>
+    <button class="onee" id="onee" type="button" aria-label="Poke Onee"></button>
+  </section>
+
+  <section class="panel" id="setup" hidden>
+    <p class="label">Aaj ki shift</p>
+    <div class="chips" id="chips">
+      <button type="button" class="chip" data-minutes="420">7h</button>
+      <button type="button" class="chip" data-minutes="480">8h</button>
+      <button type="button" class="chip" data-minutes="540">9h</button>
+    </div>
+    <div class="steppers">
+      <div class="stepper">
+        <span class="stepper-label">Shift</span>
+        <button type="button" class="step" data-field="shift" data-delta="-15">−</button>
+        <output id="shiftValue">8h</output>
+        <button type="button" class="step" data-field="shift" data-delta="15">+</button>
+      </div>
+      <div class="stepper">
+        <span class="stepper-label">Extra</span>
+        <button type="button" class="step" data-field="grace" data-delta="-5">−</button>
+        <output id="graceValue">5m</output>
+        <button type="button" class="step" data-field="grace" data-delta="5">+</button>
+      </div>
+    </div>
+    <p class="hint" id="previewHint"></p>
+    <button type="button" class="big-btn btn-yellow" id="startBtn">Office shuru 🚀</button>
+  </section>
+
+  <section class="panel" id="running" hidden>
+    <p class="label">Chhutti mein</p>
+    <p class="countdown" id="countdown">00:00:00</p>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <div class="facts">
+      <div class="fact fact-pink"><span>Start</span><strong id="startAt">--</strong></div>
+      <div class="fact fact-mint"><span>Chhutti</span><strong id="endAt">--</strong></div>
+    </div>
+    <button type="button" class="small-btn" id="stopBtn">Reset karo</button>
+  </section>
+
+  <section class="panel" id="done" hidden>
+    <p class="countdown done-title">CHHUTTI! 🏠</p>
+    <p class="hint" id="doneHint"></p>
+    <button type="button" class="big-btn btn-mint" id="newDayBtn">Naya din shuru karo</button>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
