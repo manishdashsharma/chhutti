@@ -4,7 +4,12 @@
   "short_name": "Chhutti",
   "version": "1.0.0",
   "description": "Office aate hi start karo, Onee batayega kab ghar jaana hai.",
-  "permissions": ["storage", "alarms", "notifications"],
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "offscreen"
+  ],
   "background": {
     "service_worker": "background.js",
     "type": "module"

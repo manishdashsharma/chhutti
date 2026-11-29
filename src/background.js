@@ -9,6 +9,15 @@ import {
 
 const DONE_URL = chrome.runtime.getURL('done.html');
 
+const playChime = async () => {
+  if (await chrome.offscreen.hasDocument()) await chrome.offscreen.closeDocument();
+  await chrome.offscreen.createDocument({
+    url: 'offscreen.html',
+    reasons: ['AUDIO_PLAYBACK'],
+    justification: 'Play the chhutti chime when the shift ends',
+  });
+};
+
 const openDoneWindow = async () => {
   const [existing] = await chrome.runtime.getContexts({
     contextTypes: ['TAB'],
@@ -35,8 +44,9 @@ const finishSession = async () => {
     message: `${worked} ho gaye. Laptop band karo, ghar chalo 🏠`,
     priority: 2,
     requireInteraction: true,
+    silent: true,
   });
-  await openDoneWindow();
+  await Promise.all([playChime(), openDoneWindow()]);
 };
 
 const syncSession = async () => {

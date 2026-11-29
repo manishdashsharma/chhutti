@@ -14,7 +14,7 @@ A cute little office-hours timer for Chrome. Start it when you reach office, and
 - **Extra buffer**: 5 min by default, so an 8h shift pings you at **8h 5m**
 - **Live countdown** with a progress bar, start time and chhutti time
 - **Toolbar badge** showing time left (`4h`, `25m`, then `GO`)
-- **Chhutti alert**: a Chrome notification that stays on screen, plus a small celebration window, so you see it even if OS notifications are muted
+- **Chhutti alert**: a cute chime 🔔, a Chrome notification that stays on screen, and a small celebration window, so you can't miss it even if OS notifications are muted
 - **Onee's mood follows your day**: chill while you work, excited in the last hour, celebrating at the end. Click Onee to make it laugh.
 - **Daily reset**: yesterday's finished session clears itself. If Chrome was closed when time ran out, you get the alert as soon as it reopens.
 - Neobrutalist UI, no tracking and no network calls. Everything stays in `chrome.storage.local`.
@@ -47,11 +47,13 @@ chrome.alarms.create('chhutti-end', { when: Date.now() + 5000 })
 
 ```
 src/
-  manifest.json     MV3 manifest (storage, alarms, notifications)
+  manifest.json     MV3 manifest (storage, alarms, notifications, offscreen)
   background.js     Service worker: alarms, badge, notification, celebration window
   store.js          Shared session/settings helpers
   popup.html/js     Main popup
   done.html/js      Celebration window
+  offscreen.html/js Plays the chime (service workers can't play audio)
+  sounds/chime.wav  Chhutti chime
   styles.css        Neobrutalism styles
   onee/onee.js      Generated Onee avatar runtime (static ES module)
   icons/            Extension icons
